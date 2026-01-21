@@ -83,6 +83,80 @@
       },
       "sync_frequency": "daily",
       "entities": ["invoices", "legal_entities", "budget"]
+    },
+    "kCRM_Eichstaett": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-kcrm-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "contact_data", "legal_entities"],
+      "notes": "Unterlagen von Eichstätt anfragen, Schulungen koordinieren, Matrikeldaten erfassen"
+    },
+    "Okaevo_AKDB": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-okaevo-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons"],
+      "notes": "Personalwesen - meist in Bayern"
+    },
+    "ewo": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-ewo-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "contact_data", "addresses"],
+      "notes": "Einwohnermeldeamt - Meldedaten"
+    },
+    "Bavarian_Registration_Systems": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-meldwesen-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "legal_entities"],
+      "notes": "5 verschiedene Meldewesen in Bayern - in allen Abteilungen nachfragen",
+      "systems": [
+        {
+          "name": "Meldewesen_1",
+          "enabled": false
+        },
+        {
+          "name": "Meldewesen_2",
+          "enabled": false
+        },
+        {
+          "name": "Meldewesen_3",
+          "enabled": false
+        },
+        {
+          "name": "Meldewesen_4",
+          "enabled": false
+        },
+        {
+          "name": "Meldewesen_5",
+          "enabled": false
+        }
+      ]
     }
   },
   "logging": {

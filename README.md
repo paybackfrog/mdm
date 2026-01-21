@@ -10,6 +10,10 @@ This Master Data Management system is designed for the Bavarian Diocese (Bistum 
 - **HAG** - Administrative system
 - **SD Work** (SD Wohnen) - Housing management
 - **DATEV** - Accounting/Financial system
+- **kCRM Eichstätt** - Customer/Contact Relationship Management (Eichstätt diocese)
+- **Okaevo/AKDB** - Personnel data management (Bayern)
+- **ewo** - Residents' registration office (Einwohnermeldeamt) data
+- **5 Bavarian Registration Systems** (Meldewesen) - Various registration systems across Bavaria departments
 
 ## Architecture
 
@@ -45,6 +49,14 @@ This Master Data Management system is designed for the Bavarian Diocese (Bistum 
 - **Persons** (Personen) - Individual persons with roles, employee numbers
 - **Contact_Data** (Kontaktdaten) - Contact information (email, phone, addresses)
 - **Addresses** - Detailed address information
+
+### Critical: Data Relationships (Verknüpfungen)
+
+**Extremely important**: Proper linking and relationships between all data entities is crucial for effective MDM. The system focuses on:
+- Cross-referencing persons across different systems
+- Linking legal entities to organizations and facilities
+- Connecting contact data to persons and entities
+- Maintaining referential integrity across all integrated systems
 
 ### Facility Management Entities
 

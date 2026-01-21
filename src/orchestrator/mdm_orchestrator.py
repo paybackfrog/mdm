@@ -15,6 +15,9 @@ import time
 from src.core.database_connection import DatabaseConnection
 from src.integrators.sap_integrator import SAPIntegrator
 from src.integrators.rib_fm_integrator import RIBFMIntegrator
+from src.integrators.kcrm_integrator import KCRMIntegrator
+from src.integrators.okaevo_integrator import OkaevoIntegrator
+from src.integrators.ewo_integrator import EWOIntegrator
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +54,19 @@ class MDMOrchestrator:
         if 'RIB_FM' in systems_config:
             self.integrators['RIB_FM'] = RIBFMIntegrator(systems_config['RIB_FM'], self.db)
         
-        # TODO: Initialize other integrators (RIB_iTWO, HAG, SD_Work, DATEV)
+        # Initialize kCRM Eichstätt integrator
+        if 'kCRM_Eichstaett' in systems_config:
+            self.integrators['kCRM_Eichstaett'] = KCRMIntegrator(systems_config['kCRM_Eichstaett'], self.db)
+        
+        # Initialize Okaevo/AKDB integrator
+        if 'Okaevo_AKDB' in systems_config:
+            self.integrators['Okaevo_AKDB'] = OkaevoIntegrator(systems_config['Okaevo_AKDB'], self.db)
+        
+        # Initialize ewo integrator
+        if 'ewo' in systems_config:
+            self.integrators['ewo'] = EWOIntegrator(systems_config['ewo'], self.db)
+        
+        # TODO: Initialize other integrators (RIB_iTWO, HAG, SD_Work, DATEV, Bavarian_Registration_Systems)
         # when their implementations are ready
         
         logger.info(f"Initialized {len(self.integrators)} integrators")
