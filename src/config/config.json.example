@@ -1,0 +1,175 @@
+{
+  "database": {
+    "server": "localhost",
+    "port": "1521",
+    "database": "XE",
+    "username": "mdm_user",
+    "password": "your_password_here",
+    "connection_timeout": 30
+  },
+  "systems": {
+    "SAP": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-sap-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "oauth2",
+        "client_id": "your_client_id_here",
+        "client_secret": "your_client_secret_here",
+        "token_endpoint": "https://your-sap-api.example.com/oauth/token"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "legal_entities", "contact_data", "invoices", "budget"]
+    },
+    "RIB_FM": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-rib-fm-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "hourly",
+      "entities": ["facilities", "facility_defects", "craftsman_orders"]
+    },
+    "RIB_iTWO": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-rib-itwo-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["facilities", "craftsman_orders", "invoices", "tendering"]
+    },
+    "HAG": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-hag-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "basic",
+        "username": "your_username_here",
+        "password": "your_password_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "legal_entities", "contact_data"]
+    },
+    "SD_Work": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-sd-work-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "bearer_token",
+        "token": "your_bearer_token_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "contact_data"]
+    },
+    "DATEV": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-datev-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "oauth2",
+        "client_id": "your_client_id_here",
+        "client_secret": "your_client_secret_here",
+        "token_endpoint": "https://your-datev-api.example.com/oauth/token"
+      },
+      "sync_frequency": "daily",
+      "entities": ["invoices", "legal_entities", "budget"]
+    },
+    "kCRM_Eichstaett": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-kcrm-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "contact_data", "legal_entities"],
+      "notes": "Unterlagen von Eichstätt anfragen, Schulungen koordinieren, Matrikeldaten erfassen"
+    },
+    "Okaevo_AKDB": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-okaevo-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons"],
+      "notes": "Personalwesen - meist in Bayern"
+    },
+    "ewo": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-ewo-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "contact_data", "addresses"],
+      "notes": "Einwohnermeldeamt - Meldedaten"
+    },
+    "Bavarian_Registration_Systems": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-meldwesen-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "legal_entities"],
+      "notes": "5 verschiedene Meldewesen in Bayern - in allen Abteilungen nachfragen",
+      "systems": [
+        {
+          "name": "Meldewesen_1",
+          "enabled": false
+        },
+        {
+          "name": "Meldewesen_2",
+          "enabled": false
+        },
+        {
+          "name": "Meldewesen_3",
+          "enabled": false
+        },
+        {
+          "name": "Meldewesen_4",
+          "enabled": false
+        },
+        {
+          "name": "Meldewesen_5",
+          "enabled": false
+        }
+      ]
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "file_path": "logs/mdm_integration.log",
+    "max_file_size_mb": 100,
+    "backup_count": 10
+  },
+  "sync": {
+    "batch_size": 1000,
+    "max_retries": 3,
+    "retry_delay_seconds": 60,
+    "parallel_workers": 4
+  }
+}
