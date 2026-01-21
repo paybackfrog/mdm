@@ -1,0 +1,27 @@
+# MDM Integration Requirements
+# Master Data Management System for Bavarian Diocese
+
+# Database
+pyodbc>=5.0.0
+
+# HTTP Requests
+requests>=2.31.0
+
+# Scheduling
+schedule>=1.2.0
+
+# Logging (built-in, but can use additional libraries)
+# Python 3.8+ standard library is sufficient
+
+# Optional: For better JSON handling
+# No additional packages needed, json is in stdlib
+
+# Optional: For async operations (future enhancement)
+# aiohttp>=3.9.0
+# asyncio (stdlib)
+
+# Optional: For data validation
+# pydantic>=2.0.0
+
+# Optional: For encryption of sensitive config
+# cryptography>=41.0.0

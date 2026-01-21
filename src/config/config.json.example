@@ -1,0 +1,100 @@
+{
+  "database": {
+    "server": "localhost",
+    "database": "MDM_Database",
+    "trusted_connection": true,
+    "encrypt": true,
+    "connection_timeout": 30
+  },
+  "systems": {
+    "SAP": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-sap-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "oauth2",
+        "client_id": "your_client_id_here",
+        "client_secret": "your_client_secret_here",
+        "token_endpoint": "https://your-sap-api.example.com/oauth/token"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "legal_entities", "contact_data", "invoices", "budget"]
+    },
+    "RIB_FM": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-rib-fm-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "hourly",
+      "entities": ["facilities", "facility_defects", "craftsman_orders"]
+    },
+    "RIB_iTWO": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-rib-itwo-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "api_key",
+        "api_key": "your_api_key_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["facilities", "craftsman_orders", "invoices", "tendering"]
+    },
+    "HAG": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-hag-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "basic",
+        "username": "your_username_here",
+        "password": "your_password_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "legal_entities", "contact_data"]
+    },
+    "SD_Work": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-sd-work-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "bearer_token",
+        "token": "your_bearer_token_here"
+      },
+      "sync_frequency": "daily",
+      "entities": ["persons", "contact_data"]
+    },
+    "DATEV": {
+      "enabled": false,
+      "type": "api",
+      "base_url": "https://your-datev-api.example.com",
+      "api_version": "v1",
+      "authentication": {
+        "type": "oauth2",
+        "client_id": "your_client_id_here",
+        "client_secret": "your_client_secret_here",
+        "token_endpoint": "https://your-datev-api.example.com/oauth/token"
+      },
+      "sync_frequency": "daily",
+      "entities": ["invoices", "legal_entities", "budget"]
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "file_path": "logs/mdm_integration.log",
+    "max_file_size_mb": 100,
+    "backup_count": 10
+  },
+  "sync": {
+    "batch_size": 1000,
+    "max_retries": 3,
+    "retry_delay_seconds": 60,
+    "parallel_workers": 4
+  }
+}
